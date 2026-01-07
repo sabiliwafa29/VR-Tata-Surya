@@ -28,7 +28,8 @@
   <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
   <!-- Components (must be loaded before a-scene) -->
   <script src="js/components/cockpit-screen.js"></script>
-  <script src="js/components/simple-orbit.js?v=16"></script>
+  <script src="js/components/simple-orbit.js?v=17"></script>
+  <script src="js/components/planet-rotation.js?v=1"></script>
 
   <!-- Planet Features Module -->
   <script src="js/planet-features.js"></script>
@@ -148,26 +149,34 @@
     <a-entity id="planets" position="0 0 0">
       <!-- Merkurius -->
       <a-entity id="mercuryOrbit" position="0 0 0" simple-orbit>
-        <a-entity id="mercury" gltf-model="#mercuryModel" scale="1.5 1.5 1.5" class="planet" data-name="Merkurius"
+        <a-entity id="mercury" gltf-model="#mercuryModel" scale="1.5 1.5 1.5" class="planet" 
+          planet-rotation="planet: mercury"
+          data-name="Merkurius"
           data-desc="Merkurius: planet terdekat ke Matahari, kecil dan berbatu." data-features='[]'></a-entity>
       </a-entity>
 
       <!-- Venus -->
       <a-entity id="venusOrbit" position="0 0 0" simple-orbit>
-        <a-entity id="venus" gltf-model="#venusModel" scale="0.9 0.9 0.9" class="planet" data-name="Venus"
+        <a-entity id="venus" gltf-model="#venusModel" scale="0.9 0.9 0.9" class="planet" 
+          planet-rotation="planet: venus"
+          data-name="Venus"
           data-desc="Venus: atmosfer tebal dan efek rumah kaca ekstrem." data-features='[]'></a-entity>
       </a-entity>
 
       <!-- Bumi -->
       <a-entity id="earthOrbit" position="0 0 0" simple-orbit>
-        <a-entity id="earth" gltf-model="#earthModel" scale="1 1 1" class="planet" data-name="Bumi"
+        <a-entity id="earth" gltf-model="#earthModel" scale="1 1 1" class="planet" 
+          planet-rotation="planet: earth"
+          data-name="Bumi"
           data-desc="Planet Bumi: satu-satunya dengan kehidupan yang diketahui."
           data-features='[{"name":"Samudra","desc":"Samudra luas menutupi sebagian besar permukaan Bumi.","offset":"0 0.6 1"},{"name":"Gunung","desc":"Pegunungan besar seperti Himalaya punya ketinggian ekstrem.","offset":"-1 0.8 0"}]'></a-entity>
       </a-entity>
 
       <!-- Mars -->
       <a-entity id="marsOrbit" position="0 0 0" simple-orbit>
-        <a-entity id="mars" gltf-model="#marsModel" scale="0.9 0.9 0.9" class="planet" data-name="Mars"
+        <a-entity id="mars" gltf-model="#marsModel" scale="0.9 0.9 0.9" class="planet" 
+          planet-rotation="planet: mars"
+          data-name="Mars"
           data-desc="Planet Mars: dikenal sebagai planet merah."
           data-features='[{"name":"Valles Marineris","desc":"Canyon besar di Mars, jauh lebih besar dari Grand Canyon.","offset":"0.8 0.4 0"}]'></a-entity>
       </a-entity>
@@ -175,26 +184,34 @@
       <!-- Jupiter -->
       <a-entity id="jupiterOrbit" position="0 0 0" simple-orbit>
         <!-- Jupiter dengan model yang benar -->
-        <a-entity id="jupiter" gltf-model="#jupiterModel" scale="2.5 2.5 2.5" class="planet" data-name="Jupiter"
+        <a-entity id="jupiter" gltf-model="#jupiterModel" scale="2.5 2.5 2.5" class="planet" 
+          planet-rotation="planet: jupiter"
+          data-name="Jupiter"
           data-desc="Jupiter: planet gas raksasa dengan badai besar (Great Red Spot)." data-features='[]'></a-entity>
       </a-entity>
 
       <!-- Saturnus -->
       <a-entity id="saturnOrbit" position="0 0 0" simple-orbit>
         <!-- Saturnus dengan model yang benar -->
-        <a-entity id="saturn" gltf-model="#saturnModel" scale="2 2 2" class="planet" data-name="Saturnus"
+        <a-entity id="saturn" gltf-model="#saturnModel" scale="2 2 2" class="planet" 
+          planet-rotation="planet: saturn"
+          data-name="Saturnus"
           data-desc="Saturnus: terkenal dengan cincin indahnya." data-features='[]'></a-entity>
       </a-entity>
 
       <!-- Uranus -->
       <a-entity id="uranusOrbit" position="0 0 0" simple-orbit>
-        <a-entity id="uranus" gltf-model="#uranusModel" scale="1.5 1.5 1.5" class="planet" data-name="Uranus"
+        <a-entity id="uranus" gltf-model="#uranusModel" scale="1.5 1.5 1.5" class="planet" 
+          planet-rotation="planet: uranus"
+          data-name="Uranus"
           data-desc="Uranus: raksasa es dengan sumbu rotasi miring." data-features='[]'></a-entity>
       </a-entity>
 
       <!-- Neptunus -->
       <a-entity id="neptuneOrbit" position="0 0 0" simple-orbit>
-        <a-entity id="neptune" gltf-model="#neptuneModel" scale="1.5 1.5 1.5" class="planet" data-name="Neptunus"
+        <a-entity id="neptune" gltf-model="#neptuneModel" scale="1.5 1.5 1.5" class="planet" 
+          planet-rotation="planet: neptune"
+          data-name="Neptunus"
           data-desc="Neptunus: planet terjauh dalam tata surya kita, warna biru gelap." data-features='[]'></a-entity>
       </a-entity>
     </a-entity>
