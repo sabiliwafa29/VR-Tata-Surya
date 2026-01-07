@@ -7,7 +7,12 @@
   /* Color Palette - Cosmic Theme */
   --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --cosmic-gradient: linear-gradient(180deg, #0c0c1e 0%, #1a1a3e 50%, #0d0d24 100%);
+  --cosmic-gradient: linear-gradient(
+    180deg,
+    #0c0c1e 0%,
+    #1a1a3e 50%,
+    #0d0d24 100%
+  );
   --glass-bg: rgba(15, 15, 35, 0.75);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -45,8 +50,8 @@
   --transition-slow: 0.5s ease;
 
   /* Fonts */
-  --font-main: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Orbitron', 'Inter', sans-serif;
+  --font-main: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Orbitron", "Inter", sans-serif;
 }
 
 /* Reset & Base */
@@ -138,13 +143,18 @@ body {
 }
 
 .loading-progress-bar::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
   animation: shimmer 1.5s infinite;
 }
 
@@ -291,7 +301,8 @@ body {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .btn-start:hover {
@@ -310,7 +321,8 @@ body {
   border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow);
   padding: var(--spacing-md);
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  transition: transform var(--transition-normal),
+    box-shadow var(--transition-normal);
 }
 
 .glass-panel:hover {
@@ -398,7 +410,7 @@ body {
 
 /* Add sun emoji directly to container when minimized */
 #ui.minimized::after {
-  content: '☀️' !important;
+  content: "☀️" !important;
   font-size: 1.5rem !important;
   line-height: 1 !important;
   display: block !important;
@@ -406,7 +418,7 @@ body {
 
 /* Show sun emoji when minimized */
 #ui.minimized .btn-toggle-ui::before {
-  content: '☀️';
+  content: "☀️";
   font-size: 1.8rem;
 }
 
@@ -430,7 +442,7 @@ body {
 }
 
 .panel-title::before {
-  content: '🪐';
+  content: "🪐";
   font-size: 1rem;
 }
 
@@ -569,7 +581,6 @@ body {
 }
 
 @keyframes pulse-glow {
-
   0%,
   100% {
     box-shadow: 0 0 10px rgba(81, 207, 102, 0.4);
@@ -663,7 +674,7 @@ body {
 }
 
 #cameraPanel.collapsed::after {
-  content: '📷';
+  content: "📷";
   font-size: 1.2rem;
   line-height: 1;
   display: block;
@@ -699,7 +710,7 @@ body {
 }
 
 .camera-title::before {
-  content: '📷';
+  content: "📷";
   font-size: 0.9rem;
 }
 
@@ -805,7 +816,6 @@ body {
   display: none;
 }
 
-
 /* Custom Range Slider */
 input[type="range"] {
   -webkit-appearance: none;
@@ -840,6 +850,169 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   cursor: pointer;
   border: none;
+}
+
+/* ============================================
+   DISTANCE CONTROL PANEL - Bottom Left
+   ============================================ */
+.distance-panel {
+  position: fixed;
+  left: var(--spacing-md);
+  bottom: var(--spacing-md);
+  z-index: 9989;
+  width: 220px;
+  padding: 14px;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+  animation: slideInLeft 0.4s ease;
+}
+
+/* Distance Content */
+.distance-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Zoom Buttons */
+.zoom-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.btn-zoom {
+  padding: 10px 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btn-zoom:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-zoom:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-zoom:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Distance Slider Container */
+.distance-slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.distance-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  letter-spacing: 0.5px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.distance-slider {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.distance-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--primary-gradient);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.distance-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 3px 12px rgba(102, 126, 234, 0.6);
+}
+
+.distance-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--primary-gradient);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+/* Slider Labels */
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0 4px;
+}
+
+.slider-labels span {
+  text-align: center;
+  line-height: 1.2;
+}
+
+.slider-labels small {
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Distance Hint */
+.distance-hint {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  margin: 0;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Slide in animation */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 /* ============================================
@@ -997,7 +1170,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .info-facts li::before {
-  content: '✦';
+  content: "✦";
   position: absolute;
   left: 0;
   color: var(--accent-info);
@@ -1034,7 +1207,11 @@ input[type="range"]::-moz-range-thumb {
   gap: 10px;
   width: 100%;
   padding: 10px 12px;
-  background: linear-gradient(135deg, rgba(0, 150, 200, 0.15) 0%, rgba(0, 100, 150, 0.08) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 150, 200, 0.15) 0%,
+    rgba(0, 100, 150, 0.08) 100%
+  );
   border: 1px solid rgba(0, 200, 255, 0.25);
   border-radius: 10px;
   color: #fff;
@@ -1044,7 +1221,11 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .feature-inline-btn:hover {
-  background: linear-gradient(135deg, rgba(0, 150, 200, 0.3) 0%, rgba(0, 100, 150, 0.2) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 150, 200, 0.3) 0%,
+    rgba(0, 100, 150, 0.2) 100%
+  );
   transform: translateX(5px);
   border-color: rgba(0, 200, 255, 0.5);
   box-shadow: 0 4px 15px rgba(0, 200, 255, 0.15);
@@ -1203,7 +1384,6 @@ a-scene {
 }
 
 @keyframes pulse {
-
   0%,
   100% {
     transform: scale(1);
@@ -1225,7 +1405,6 @@ a-scene {
 }
 
 @keyframes twinkle {
-
   0%,
   100% {
     opacity: 0.3;
@@ -1237,7 +1416,6 @@ a-scene {
 }
 
 @keyframes tipFade {
-
   0%,
   20% {
     opacity: 0;
@@ -1292,7 +1470,6 @@ a-scene {
 }
 
 @media (max-width: 480px) {
-
   #ui,
   #cameraPanel {
     position: fixed;
@@ -1383,6 +1560,226 @@ a-scene {
 }
 
 #ui.collapsed::after {
-  content: '\1FA90';
+  content: "\1FA90";
   font-size: 1.2rem;
 }
+
+/* ============================================
+   DISTANCE CONTROL PANEL - Bottom Left
+   ============================================ */
+#distanceControlPanel {
+  position: fixed;
+  left: var(--spacing-md);
+  bottom: var(--spacing-md);
+  z-index: 9990;
+  width: 200px;
+  padding: 12px;
+  pointer-events: auto;
+}
+
+.distance-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zoom-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-zoom {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-zoom:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-zoom:active {
+  transform: scale(0.98);
+}
+
+.distance-slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.distance-label {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: center;
+}
+
+.distance-slider {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.distance-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--primary-gradient);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.distance-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--primary-gradient);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.slider-labels span {
+  flex: 1;
+}
+
+.slider-labels small {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+.distance-hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ============================================
+   ORBIT CONTROL PANEL - Bottom Center
+   ============================================ */
+#orbitControlPanel {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--spacing-md);
+  z-index: 9990;
+  width: 220px;
+  padding: 14px;
+  pointer-events: auto;
+}
+
+.orbit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.orbit-status {
+  text-align: center;
+  width: 100%;
+}
+
+.status-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  display: inline-block;
+}
+
+.orbit-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn-orbit-side {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-orbit-side:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-orbit-toggle {
+  flex: 1;
+  padding: 12px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+
+.btn-orbit-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-orbit-toggle.active {
+  background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+  border-color: rgba(81, 207, 102, 0.3);
+  color: white;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.orbit-hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+

@@ -118,6 +118,56 @@
     </div>
   </div>
 
+  <!-- Distance Control Panel (Bottom Left) -->
+  <div id="distanceControlPanel" class="glass-panel distance-panel" style="display: none;">
+    <div class="panel-header">
+      <h2 class="panel-title">📏 Jarak Planet</h2>
+    </div>
+    
+    <div class="distance-content">
+      <!-- Zoom Buttons -->
+      <div class="zoom-buttons">
+        <button id="zoomOutBtn" class="btn-zoom">➖ Jauh</button>
+        <button id="zoomInBtn" class="btn-zoom">➕ Dekat</button>
+      </div>
+
+      <!-- Distance Slider -->
+      <div class="distance-slider-container">
+        <label for="distanceSlider" id="distanceLabel" class="distance-label">Jarak: 5/10</label>
+        <input type="range" id="distanceSlider" class="distance-slider" 
+               min="1" max="10" value="5" step="1">
+        <div class="slider-labels">
+          <span>1<br><small>Jauh</small></span>
+          <span>5<br><small>Sedang</small></span>
+          <span>10<br><small>Dekat</small></span>
+        </div>
+      </div>
+
+      <p class="distance-hint">💡 1 = Jauh, 10 = Dekat ke planet</p>
+    </div>
+  </div>
+
+  <!-- Orbit Control Panel (Bottom Center) -->
+  <div id="orbitControlPanel" class="glass-panel orbit-panel" style="display: none;">
+    <div class="panel-header">
+      <h2 class="panel-title">🛰️ Mode Orbit</h2>
+    </div>
+    
+    <div class="orbit-content">
+      <div class="orbit-status">
+        <span id="orbitStatus" class="status-label">⏸️ Statis</span>
+      </div>
+      
+      <div class="orbit-controls-row">
+        <button id="panLeftBtn" class="btn-orbit-side" title="Geser Kiri (⟲)">⟲</button>
+        <button id="orbitToggleBtn" class="btn-orbit-toggle">🛰️ Mulai Orbit</button>
+        <button id="panRightBtn" class="btn-orbit-side" title="Geser Kanan (⟳)">⟳</button>
+      </div>
+      
+      <p class="orbit-hint">💡 Gunakan ⟲ / ⟳ untuk mencari posisi "Center" terbaik</p>
+    </div>
+  </div>
+
   <!-- Hint Tooltip -->
   <div id="hint">💡 Dekat planet! Klik untuk info</div>
 
@@ -282,6 +332,10 @@
 
   <!-- Ship Navigation -->
   <script src="js/ship-navigation.js"></script>
+  <!-- Distance Control (Zoom Features) -->
+  <script src="js/distance-control.js"></script>
+  <!-- Orbit Control (Orbit/Static Mode) -->
+  <script src="js/orbit-control.js"></script>
   <!-- Ship Follow Logic (REQUIRED for placing ship at planet) -->
   <script src="js/utils/ship-follow.js"></script>
 
