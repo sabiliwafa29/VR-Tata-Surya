@@ -1,0 +1,484 @@
+/* ============================================
+   RESPONSIVE DESIGN - VR Tata Surya
+   Optimized for Mobile, Tablet, and Desktop
+   ============================================ */
+
+/* ============================================
+   MOBILE FIRST - Default untuk HP (< 768px)
+   ============================================ */
+
+/* PANEL PILIH OBJEK - MOBILE */
+@media screen and (max-width: 767px) {
+    #ui {
+        position: fixed !important;
+        left: 8px !important;
+        top: 8px !important;
+        bottom: auto !important;
+        right: auto !important;
+        width: auto !important;
+        min-width: 50px !important;
+        max-width: 160px !important;
+        max-height: none !important;
+        padding: 8px !important;
+        z-index: 9990 !important;
+        border-radius: 12px !important;
+    }
+
+    /* Sembunyikan konten saat collapsed */
+    #ui.minimized {
+        width: 44px !important;
+        height: 44px !important;
+        padding: 0 !important;
+        min-width: 44px !important;
+    }
+
+    #ui .panel-header {
+        padding: 4px !important;
+        margin-bottom: 6px !important;
+    }
+
+    #ui .panel-title {
+        font-size: 0.55rem !important;
+        letter-spacing: 0 !important;
+    }
+
+    .planet-grid {
+        gap: 4px !important;
+        max-height: 180px !important;
+        overflow-y: auto !important;
+    }
+
+    .planet-btn {
+        padding: 6px 8px !important;
+        font-size: 0.65rem !important;
+        min-height: 34px !important;
+        gap: 6px !important;
+        border-radius: 8px !important;
+    }
+
+    .planet-btn .planet-icon {
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px !important;
+    }
+
+    .planet-btn .planet-name {
+        font-size: 0.65rem !important;
+    }
+
+    /* PANEL KAMERA - MOBILE */
+    #cameraPanel {
+        position: fixed !important;
+        right: 8px !important;
+        top: 8px !important;
+        bottom: auto !important;
+        left: auto !important;
+        width: auto !important;
+        min-width: 100px !important;
+        max-width: 140px !important;
+        padding: 8px !important;
+        z-index: 9989 !important;
+        border-radius: 12px !important;
+    }
+
+    #cameraPanel.collapsed {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        padding: 0 !important;
+        aspect-ratio: 1 / 1 !important;
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .camera-header {
+        padding: 2px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .camera-title {
+        font-size: 0.5rem !important;
+    }
+
+    .camera-content {
+        gap: 4px !important;
+    }
+
+    .cam-btn-group {
+        gap: 3px !important;
+    }
+
+    .cam-btn {
+        padding: 5px 8px !important;
+        font-size: 0.55rem !important;
+        min-height: 30px !important;
+        border-radius: 6px !important;
+    }
+
+    /* PANEL INFO PLANET - MOBILE (Bawah layar) */
+    #infoOverlay {
+        position: fixed !important;
+        left: 8px !important;
+        right: 8px !important;
+        bottom: 8px !important;
+        top: auto !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: 50vh !important;
+        padding: 12px !important;
+        border-radius: 14px !important;
+        z-index: 9995 !important;
+        transform: none !important;
+    }
+
+    #infoOverlay.visible {
+        display: block !important;
+        animation: slideUpMobile 0.3s ease !important;
+    }
+
+    .info-header {
+        gap: 10px !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .info-icon {
+        font-size: 1.5rem !important;
+    }
+
+    .info-title-group h3 {
+        font-size: 1rem !important;
+    }
+
+    .info-title-group .type {
+        font-size: 0.6rem !important;
+    }
+
+    .info-description {
+        font-size: 0.8rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .info-stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 5px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .stat-item {
+        padding: 6px !important;
+        border-radius: 6px !important;
+    }
+
+    .stat-item .label {
+        font-size: 0.5rem !important;
+    }
+
+    .stat-item .value {
+        font-size: 0.65rem !important;
+    }
+
+    /* Ciri Khas */
+    .info-features {
+        padding: 8px 0 !important;
+        margin-bottom: 8px !important;
+    }
+
+    .info-features h4 {
+        font-size: 0.75rem !important;
+        margin-bottom: 8px !important;
+    }
+
+    .features-buttons {
+        gap: 5px !important;
+    }
+
+    .feature-inline-btn {
+        padding: 8px 10px !important;
+        gap: 8px !important;
+        border-radius: 8px !important;
+    }
+
+    .feature-inline-btn .f-icon {
+        font-size: 1.1rem !important;
+    }
+
+    .feature-inline-btn .f-name {
+        font-size: 0.7rem !important;
+    }
+
+    /* Fakta */
+    .info-facts {
+        padding-top: 8px !important;
+    }
+
+    .info-facts h4 {
+        font-size: 0.75rem !important;
+        margin-bottom: 6px !important;
+    }
+
+    .info-facts li {
+        font-size: 0.7rem !important;
+        padding: 3px 0 !important;
+        padding-left: 10px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Close button */
+    .btn-close-info {
+        width: 28px !important;
+        height: 28px !important;
+        top: 8px !important;
+        right: 8px !important;
+        font-size: 1rem !important;
+    }
+
+    /* HELP BUTTON - MOBILE */
+    .help-toggle {
+        position: fixed !important;
+        bottom: 8px !important;
+        left: 8px !important;
+        top: auto !important;
+        right: auto !important;
+        width: 40px !important;
+        height: 40px !important;
+        z-index: 9988 !important;
+        border-radius: 50% !important;
+    }
+
+    .help-toggle span {
+        font-size: 1.1rem !important;
+    }
+
+    /* HELP PANEL - MOBILE */
+    .help-panel {
+        width: 95% !important;
+        max-width: 400px !important;
+        max-height: 80vh !important;
+        padding: 14px !important;
+        border-radius: 14px !important;
+    }
+
+    .help-header h2 {
+        font-size: 1.1rem !important;
+    }
+
+    .help-section h3 {
+        font-size: 0.8rem !important;
+    }
+
+    .help-item {
+        padding: 6px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .help-item kbd {
+        padding: 3px 6px !important;
+        font-size: 0.6rem !important;
+        min-width: 26px !important;
+    }
+
+    /* FEATURE DETAIL POPUP - MOBILE */
+    .feature-detail-overlay {
+        padding: 10px !important;
+    }
+
+    .feature-detail-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 14px !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+    }
+
+    .feature-detail-image {
+        height: 180px !important;
+    }
+
+    .feature-detail-content {
+        padding: 16px !important;
+    }
+
+    .feature-detail-content .icon {
+        font-size: 2.5rem !important;
+        margin-bottom: 10px !important;
+    }
+
+    .feature-detail-content h2 {
+        font-size: 1.1rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    .feature-detail-content p {
+        font-size: 0.85rem !important;
+        line-height: 1.6 !important;
+        margin-bottom: 16px !important;
+    }
+
+    .feature-detail-content button {
+        padding: 12px 28px !important;
+        font-size: 0.9rem !important;
+        border-radius: 8px !important;
+    }
+
+    /* LOADING SCREEN - MOBILE */
+    .loading-title {
+        font-size: 1.5rem !important;
+    }
+
+    .loading-subtitle {
+        font-size: 0.8rem !important;
+    }
+
+    .loading-logo {
+        width: 80px !important;
+        height: 80px !important;
+    }
+}
+
+/* ============================================
+   MOBILE SANGAT KECIL (< 400px)
+   ============================================ */
+@media screen and (max-width: 400px) {
+    #ui {
+        max-width: 130px !important;
+    }
+
+    .planet-btn {
+        padding: 5px 6px !important;
+        font-size: 0.6rem !important;
+        min-height: 30px !important;
+    }
+
+    .planet-btn .planet-icon {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    #cameraPanel {
+        max-width: 110px !important;
+    }
+
+    .cam-btn {
+        padding: 4px 6px !important;
+        font-size: 0.5rem !important;
+    }
+
+    #infoOverlay {
+        max-height: 55vh !important;
+        padding: 10px !important;
+    }
+
+    .info-title-group h3 {
+        font-size: 0.9rem !important;
+    }
+
+    .help-toggle {
+        width: 36px !important;
+        height: 36px !important;
+    }
+}
+
+/* ============================================
+   TABLET (768px - 1024px)
+   ============================================ */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    #ui {
+        width: 200px !important;
+        max-height: calc(100vh - 120px) !important;
+    }
+
+    #cameraPanel {
+        width: 180px !important;
+    }
+
+    #infoOverlay {
+        width: 400px !important;
+        max-height: calc(100vh - 100px) !important;
+        right: 12px !important;
+        top: 12px !important;
+    }
+}
+
+/* ============================================
+   LANDSCAPE MODE (Tinggi < 500px)
+   ============================================ */
+@media screen and (max-height: 500px) and (max-width: 900px) {
+    #infoOverlay {
+        max-height: 80vh !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: 90% !important;
+        max-width: 500px !important;
+    }
+
+    #ui {
+        max-height: calc(100vh - 60px) !important;
+    }
+
+    .planet-grid {
+        max-height: 120px !important;
+    }
+}
+
+/* ============================================
+   ANIMASI
+   ============================================ */
+@keyframes slideUpMobile {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   TOUCH FRIENDLY
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+
+    .planet-btn,
+    .cam-btn,
+    .feature-inline-btn,
+    .btn-close-info,
+    .help-toggle {
+        cursor: pointer !important;
+    }
+
+    .planet-btn:active,
+    .cam-btn:active,
+    .feature-inline-btn:active,
+    .help-toggle:active {
+        transform: scale(0.95) !important;
+        opacity: 0.85 !important;
+    }
+
+    /* Scrollbar tipis */
+    ::-webkit-scrollbar {
+        width: 3px !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border-radius: 3px !important;
+    }
+}
+
+/* ============================================
+   HIDE VR BUTTON ON MOBILE (Optional)
+   ============================================ */
+@media screen and (max-width: 767px) {
+    .a-enter-vr {
+        bottom: 60px !important;
+        right: 8px !important;
+    }
+}

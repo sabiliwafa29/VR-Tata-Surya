@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <meta name="description"
+    content="VR Tata Surya - Media pembelajaran interaktif sistem tata surya berbasis WebXR dan A-Frame. Jelajahi planet-planet dalam Virtual Reality." />
+  <meta name="keywords"
+    content="VR, Virtual Reality, Tata Surya, Solar System, Pembelajaran, Edukasi, WebXR, A-Frame, Planet" />
+  <meta name="author" content="VR Tata Surya Team" />
+  <meta name="theme-color" content="#0c0c1e" />
+  <meta property="og:title" content="VR Tata Surya - Media Pembelajaran Interaktif" />
+  <meta property="og:description"
+    content="Jelajahi sistem tata surya dalam pengalaman Virtual Reality yang immersive" />
+  <meta property="og:type" content="website" />
+  <title>VR Tata Surya — Media Pembelajaran Interaktif</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <!-- Components (must be loaded before a-scene) -->
+  <script src="js/components/cockpit-screen.js"></script>
+  <script src="js/components/simple-orbit.js?v=16"></script>
+
+  <!-- Planet Features Module -->
+  <script src="js/planet-features.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <script>
+    // Remove AR UI and block AR sessions, keep VR support
+    window.addEventListener('load', function () {
+      function removeARButtons() {
+        var selAR = document.querySelectorAll('.a-enter-ar, [data-aframe-enter-ar], #enter-ar, .enter-ar');
+        selAR.forEach(function (el) { try { el.parentNode && el.parentNode.removeChild(el); } catch (e) { } });
+      }
+      removeARButtons();
+      try {
+        var observer = new MutationObserver(removeARButtons);
+        observer.observe(document.body, { childList: true, subtree: true });
+      } catch (e) { }
+
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t) return;
+        var arBtn = t.closest && t.closest('.a-enter-ar, [data-aframe-enter-ar], #enter-ar, .enter-ar');
+        if (arBtn) { e.preventDefault(); e.stopPropagation(); console.warn('AR entry blocked'); return false; }
+      }, true);
+
+      try {
+        if (navigator.xr && navigator.xr.requestSession) {
+          var orig = navigator.xr.requestSession.bind(navigator.xr);
+          navigator.xr.requestSession = function (mode, options) {
+            if (mode === 'immersive-ar') return Promise.reject(new Error('WebXR AR disabled for this demo'));
+            return orig(mode, options);
+          };
+        }
+      } catch (e) { console.warn('Could not patch navigator.xr', e); }
+    });
+  </script>
+</head>
+
+<body>
+
+  <!-- Left Panel - Planet Selection -->
+  <div id="ui" class="glass-panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Pilih Objek</h2>
+      <button id="toggleUiPanel" class="btn-toggle-ui" title="Toggle Panel">−</button>
+    </div>
+    <div id="uiContent">
+      <div id="planetButtons"></div>
+      <div class="action-buttons">
+        <button id="toggleOrbitBtn" class="btn-action secondary">🔵 Tampilkan Orbit</button>
+        <button id="exploreBtn" class="btn-action secondary">🚀 Mode Eksplorasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Bottom Panel - Camera Controls (Collapsible) -->
+  <div id="cameraPanel" class="glass-panel">
+    <div class="camera-header">
+      <h2 class="camera-title">Kamera</h2>
+      <button id="toggleCameraPanel" class="btn-toggle-camera" title="Toggle Panel">−</button>
+    </div>
+
+    <div class="camera-content">
+      <!-- Camera View Buttons -->
+      <div class="camera-views">
+        <button id="toggleCam" class="btn-cam active" data-view="first">1st</button>
+        <button id="thirdCamBtn" class="btn-cam" data-view="third">3rd</button>
+
+        <button id="birdEyeBtn" class="btn-cam" data-view="bird">Jauh</button>
+      </div>
+
+      <!-- Camera Position Adjustments - Simplified -->
+      <div class="cam-adjust-grid" aria-label="Pengaturan posisi kamera">
+        <button id="camUp" class="btn-adjust">↑</button>
+        <button id="camForward" class="btn-adjust">⬆</button>
+        <button id="camDown" class="btn-adjust">↓</button>
+        <button id="camLeft" class="btn-adjust">←</button>
+        <button id="camReset" class="btn-adjust">⊙</button>
+        <button id="camRight" class="btn-adjust">→</button>
+      </div>
+
+      <button id="camBack" class="btn-adjust" style="width: 100%; margin-top: 4px;">⬇ Back</button>
+    </div>
+  </div>
+
+  <!-- Hint Tooltip -->
+  <div id="hint">💡 Dekat planet! Klik untuk info</div>
+
+  <a-scene background="color: #000" embedded>
+    <a-assets>
+      <!-- Ganti path berikut dengan asset GLB/GLTF Anda - gunakan nama file yang Anda miliki -->
+      <a-asset-item id="shipModel" src="assets/spaceship.glb"></a-asset-item>
+      <a-asset-item id="sunModel" src="assets/matahari.glb"></a-asset-item>
+      <!-- Planet models: tempatkan file .glb Anda di folder assets dan sesuaikan nama di bawah -->
+      <a-asset-item id="mercuryModel" src="assets/merkurius.glb?v=2"></a-asset-item>
+      <a-asset-item id="venusModel" src="assets/venus.glb?v=2"></a-asset-item>
+      <a-asset-item id="earthModel" src="assets/bumi.glb?v=2"></a-asset-item>
+      <a-asset-item id="marsModel" src="assets/mars.glb?v=2"></a-asset-item>
+      <a-asset-item id="jupiterModel" src="assets/jupiter.glb?v=5"></a-asset-item>
+      <a-asset-item id="saturnModel" src="assets/saturnus.glb?v=5"></a-asset-item>
+      <a-asset-item id="uranusModel" src="assets/uranus.glb?v=2"></a-asset-item>
+      <a-asset-item id="neptuneModel" src="assets/neptunus.glb?v=2"></a-asset-item>
+    </a-assets>
+
+    <!-- Background Bintang -->
+    <a-sky src="assets/skybox.jpg"></a-sky>
+
+    <!-- Matahari sebagai center dengan rotasi sendiri -->
+    <a-entity id="sun" gltf-model="#sunModel" scale="2 2 2" position="0 0 0" sun-rotation></a-entity>
+    <!-- Point light at Sun to illuminate planets -->
+    <a-entity light="type: point; intensity: 1.6; distance: 200; decay:2" position="0 0 0"></a-entity>
+
+    <!-- Sistem orbit: setiap planet ada parent yang berputar di sekitar matahari -->
+    <a-entity id="planets" position="0 0 0">
+      <!-- Merkurius -->
+      <a-entity id="mercuryOrbit" position="0 0 0" simple-orbit>
+        <a-entity id="mercury" gltf-model="#mercuryModel" scale="1.5 1.5 1.5" class="planet" data-name="Merkurius"
+          data-desc="Merkurius: planet terdekat ke Matahari, kecil dan berbatu." data-features='[]'></a-entity>
+      </a-entity>
+
+      <!-- Venus -->
+      <a-entity id="venusOrbit" position="0 0 0" simple-orbit>
+        <a-entity id="venus" gltf-model="#venusModel" scale="0.9 0.9 0.9" class="planet" data-name="Venus"
+          data-desc="Venus: atmosfer tebal dan efek rumah kaca ekstrem." data-features='[]'></a-entity>
+      </a-entity>
+
+      <!-- Bumi -->
+      <a-entity id="earthOrbit" position="0 0 0" simple-orbit>
+        <a-entity id="earth" gltf-model="#earthModel" scale="1 1 1" class="planet" data-name="Bumi"
+          data-desc="Planet Bumi: satu-satunya dengan kehidupan yang diketahui."
+          data-features='[{"name":"Samudra","desc":"Samudra luas menutupi sebagian besar permukaan Bumi.","offset":"0 0.6 1"},{"name":"Gunung","desc":"Pegunungan besar seperti Himalaya punya ketinggian ekstrem.","offset":"-1 0.8 0"}]'></a-entity>
+      </a-entity>
+
+      <!-- Mars -->
+      <a-entity id="marsOrbit" position="0 0 0" simple-orbit>
+        <a-entity id="mars" gltf-model="#marsModel" scale="0.9 0.9 0.9" class="planet" data-name="Mars"
+          data-desc="Planet Mars: dikenal sebagai planet merah."
+          data-features='[{"name":"Valles Marineris","desc":"Canyon besar di Mars, jauh lebih besar dari Grand Canyon.","offset":"0.8 0.4 0"}]'></a-entity>
+      </a-entity>
+
+      <!-- Jupiter -->
+      <a-entity id="jupiterOrbit" position="0 0 0" simple-orbit>
+        <!-- Jupiter dengan model yang benar -->
+        <a-entity id="jupiter" gltf-model="#jupiterModel" scale="2.5 2.5 2.5" class="planet" data-name="Jupiter"
+          data-desc="Jupiter: planet gas raksasa dengan badai besar (Great Red Spot)." data-features='[]'></a-entity>
+      </a-entity>
+
+      <!-- Saturnus -->
+      <a-entity id="saturnOrbit" position="0 0 0" simple-orbit>
+        <!-- Saturnus dengan model yang benar -->
+        <a-entity id="saturn" gltf-model="#saturnModel" scale="2 2 2" class="planet" data-name="Saturnus"
+          data-desc="Saturnus: terkenal dengan cincin indahnya." data-features='[]'></a-entity>
+      </a-entity>
+
+      <!-- Uranus -->
+      <a-entity id="uranusOrbit" position="0 0 0" simple-orbit>
+        <a-entity id="uranus" gltf-model="#uranusModel" scale="1.5 1.5 1.5" class="planet" data-name="Uranus"
+          data-desc="Uranus: raksasa es dengan sumbu rotasi miring." data-features='[]'></a-entity>
+      </a-entity>
+
+      <!-- Neptunus -->
+      <a-entity id="neptuneOrbit" position="0 0 0" simple-orbit>
+        <a-entity id="neptune" gltf-model="#neptuneModel" scale="1.5 1.5 1.5" class="planet" data-name="Neptunus"
+          data-desc="Neptunus: planet terjauh dalam tata surya kita, warna biru gelap." data-features='[]'></a-entity>
+      </a-entity>
+    </a-entity>
+
+    <!-- Pesawat dan Kamera -->
+    <!-- POSISI AWAL: Di luar orbit Bumi baru (Radius 40), jadi 45 aman -->
+    <a-entity id="shipRoot" position="45 3 0" rotation="0 -90 0">
+      <a-entity id="ship" gltf-model="#shipModel" scale="1 1 1" rotation="0 180 0" ship-glass-fix></a-entity>
+
+      <!-- Third person camera (di atas/di belakang pesawat) -->
+      <a-entity id="thirdCamRig" position="0 2 3">
+        <a-camera id="thirdCam" wasd-controls-enabled="false" look-controls-enabled="true"></a-camera>
+      </a-entity>
+
+      <!-- First person camera - DI MATA PILOT (duduk di kursi kokpit) -->
+      <a-entity id="firstCamRig" position="0 -0.4 0.05">
+        <a-camera id="firstCam" wasd-controls-enabled="false" look-controls-enabled="true" fov="90"
+          active="true"></a-camera>
+      </a-entity>
+
+      <!-- FRONT CAMERA - Kamera di hidung pesawat untuk feed layar kokpit -->
+      <a-entity id="frontCameraRig" position="0 0.3 -2.5" rotation="0 0 0">
+        <a-entity id="frontCamera" camera="active: false; fov: 90"></a-entity>
+      </a-entity>
+
+      <!-- COCKPIT SCREEN - Layar di dashboard, menampilkan feed dari Front Camera -->
+      <!-- FINAL ADJUSTMENT: Kembali ke setting 1.035 (yg disukai user) tapi lebar dikecilkan dikit (0.26) -->
+      <a-entity id="cockpitScreen" cockpit-screen="width: 0.26; height: 0.185" position="0.008 1.035 -0.52"
+        rotation="-36.5 0 0">
+      </a-entity>
+
+      <!-- Overview camera removed - front view now displayed on cockpit screen -->
+
+      <!-- Bird-eye camera (high angled global POV) -->
+      <a-entity id="birdEyeRig" position="0 80 80">
+        <a-camera id="birdEyeCam" far="15000" wasd-controls-enabled="false" look-controls-enabled="true"
+          rotation="-30 0 0"></a-camera>
+      </a-entity>
+
+      <!-- Camera rig for exploration on planet (disabled initially) -->
+      <a-entity id="exploreRig" visible="false">
+        <a-entity id="exploreCamera" camera wasd-controls look-controls position="0 1.6 0">
+          <a-entity id="exploreShip" gltf-model="#shipModel"></a-entity>
+          <a-entity cursor="fuse: false" raycaster="objects: .feature"></a-entity>
+        </a-entity>
+      </a-entity>
+
+      <a-entity id="light" light="type: ambient; intensity: 0.6"></a-entity>
+      <a-entity light="type: directional; intensity: 1" position="-1 2 1"></a-entity>
+
+  </a-scene>
+
+  <!-- Planet Data (load first) -->
+  <script src="js/planet-data.js?v=2"></script>
+  <!-- Sound Effects -->
+  <script src="js/sound-effects.js"></script>
+  <!-- UI Manager (load before main) -->
+  <script src="js/ui-manager.js"></script>
+  <!-- Help Panel -->
+  <script src="js/help-panel.js"></script>
+  <!-- Camera Manager -->
+  <script src="js/camera-manager.js"></script>
+  <!-- A-Frame Components (Load before systems) -->
+  <script src="js/components/sun-rotation.js?v=2"></script>
+  <script src="js/components/cockpit-screen.js?v=5"></script>
+  <script src="js/components/ship-glass-fix.js"></script>
+  <script src="js/components/collision-system.js"></script>
+
+  <!-- Ship Navigation -->
+  <script src="js/ship-navigation.js"></script>
+  <!-- Ship Follow Logic (REQUIRED for placing ship at planet) -->
+  <script src="js/utils/ship-follow.js"></script>
+
+  <!-- UI Initialization (Buttons & Camera Controls) - PENTING! -->
+  <script src="js/init-ui.js"></script>
+
+  <!-- Main Application -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
